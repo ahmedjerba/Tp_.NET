@@ -1,0 +1,75 @@
+@model IEnumerable<ASP_NET_Tp.Models.Movie>
+
+@{
+    ViewData["Title"] = "Liste des films";
+    var currentSort = ViewData["CurrentSort"] as string;
+    var nameSortParm = ViewData["NameSortParm"] as string;
+    var genreSortParm = ViewData["GenreSortParm"] as string;
+    var pageNumber = (int)(ViewData["PageNumber"] ?? 1);
+    var totalPages = (int)(ViewData["TotalPages"] ?? 1);
+    var pageSize = (int)(ViewData["PageSize"] ?? 5);
+}
+
+<h1>Liste des films</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Créer un nouveau film</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                <a asp-action="Index"
+                   asp-route-sortOrder="@nameSortParm"
+                   asp-route-page="1"
+                   asp-route-pageSize="@pageSize">
+                    Nom du film
+                </a>
+            </th>
+            <th>
+                <a asp-action="Index"
+                   asp-route-sortOrder="@genreSortParm"
+                   asp-route-page="1"
+                   asp-route-pageSize="@pageSize">
+                    Genre
+                </a>
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Genre?.Name</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Détails</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <span>Page @pageNumber sur @totalPages</span>
+    <div>
+        <a asp-action="Index"
+           asp-route-sortOrder="@currentSort"
+           asp-route-page="@(pageNumber - 1)"
+           asp-route-pageSize="@pageSize"
+           class="btn btn-outline-secondary @(pageNumber <= 1 ? "disabled" : "")">
+            Précédent
+        </a>
+        <a asp-action="Index"
+           asp-route-sortOrder="@currentSort"
+           asp-route-page="@(pageNumber + 1)"
+           asp-route-pageSize="@pageSize"
+           class="btn btn-outline-secondary @(pageNumber >= totalPages ? "disabled" : "")">
+            Suivant
+        </a>
+    </div>
+</div>

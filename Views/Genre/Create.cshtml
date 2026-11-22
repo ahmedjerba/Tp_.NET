@@ -1,0 +1,19 @@
+@model ASP_NET_Tp.Models.Genre
+
+@{
+    ViewData["Title"] = "Créer un Genre";
+}
+
+<h1>Créer un nouveau genre</h1>
+
+<form asp-action="Create">
+    <div class="form-group mb-3">
+        <label asp-for="Name" class="control-label">Nom du genre</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Créer" class="btn btn-success" />
+        <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+    </div>
+</form>
