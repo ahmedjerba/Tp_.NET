@@ -20,3 +20,53 @@
 <div>
     <a asp-action="Index">Retour à la liste</a>
 </div>
+@using ASP_NET_Tp.Models
+@{
+    var reviews = ViewBag.Reviews as List<MovieReview> ?? new List<MovieReview>();
+}
+
+<hr />
+<h3>Avis des spectateurs (@reviews.Count)</h3>
+
+<form asp-action="AddReview" method="post" class="mb-4">
+    <input type="hidden" name="movieId" value="@Model.Id" />
+    <div class="mb-2">
+        <label class="form-label">Auteur</label>
+        <input type="text" name="author" class="form-control" placeholder="Votre nom" />
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Note (1 à 5)</label>
+        <input type="number" name="rating" min="1" max="5" value="5" class="form-control" />
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Tags (séparés par des virgules)</label>
+        <input type="text" name="tags" class="form-control" placeholder="IMAX, action, coup de coeur" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Commentaire</label>
+        <textarea name="comment" class="form-control" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Publier l'avis</button>
+</form>
+
+@if (!reviews.Any())
+{
+    <p class="text-muted">Aucun avis pour ce film pour le moment.</p>
+}
+else
+{
+    foreach (var r in reviews)
+    {
+        <div class="card mb-2">
+            <div class="card-body">
+                <strong>@r.Author</strong> — Note : <strong>@r.Rating / 5</strong>
+                <small class="text-muted">(@r.CreatedAt.ToLocalTime().ToString("g"))</small>
+                <p class="mt-2 mb-1">@r.Comment</p>
+                @if (r.Tags.Any())
+                {
+                    <small class="text-secondary">Tags : @string.Join(", ", r.Tags)</small>
+                }
+            </div>
+        </div>
+    }
+}

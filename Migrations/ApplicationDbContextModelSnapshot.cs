@@ -57,6 +57,9 @@ namespace ASP_NET_Tp.Migrations
                     b.Property<int>("GenreId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -72,60 +75,70 @@ namespace ASP_NET_Tp.Migrations
                         {
                             Id = 1,
                             GenreId = 1,
+                            IsAvailable = true,
                             Name = "Top Gun"
                         },
                         new
                         {
                             Id = 2,
                             GenreId = 2,
+                            IsAvailable = true,
                             Name = "Le parrain"
                         },
                         new
                         {
                             Id = 3,
                             GenreId = 3,
+                            IsAvailable = true,
                             Name = "Very Bad Trip"
                         },
                         new
                         {
                             Id = 4,
                             GenreId = 1,
+                            IsAvailable = true,
                             Name = "Fast & Furious 3"
                         },
                         new
                         {
                             Id = 5,
                             GenreId = 1,
+                            IsAvailable = true,
                             Name = "Fast & Furious 4"
                         },
                         new
                         {
                             Id = 6,
                             GenreId = 1,
+                            IsAvailable = true,
                             Name = "Fast & Furious 5"
                         },
                         new
                         {
                             Id = 7,
                             GenreId = 1,
+                            IsAvailable = true,
                             Name = "Fast & Furious 6"
                         },
                         new
                         {
                             Id = 8,
                             GenreId = 1,
+                            IsAvailable = true,
                             Name = "Fast & Furious 7"
                         },
                         new
                         {
                             Id = 9,
                             GenreId = 1,
+                            IsAvailable = true,
                             Name = "Fast & Furious 8"
                         },
                         new
                         {
                             Id = 10,
                             GenreId = 1,
+                            IsAvailable = true,
                             Name = "Fast & Furious 9"
                         });
                 });

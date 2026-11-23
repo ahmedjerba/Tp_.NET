@@ -8,6 +8,10 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddDbContext<RentalDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection2")));
+builder.Services.AddSingleton<ASP_NET_Tp.Services.ReviewService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

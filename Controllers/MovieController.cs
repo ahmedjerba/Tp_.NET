@@ -2,17 +2,20 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ASP_NET_Tp.Models;
+using ASP_NET_Tp.Services;
 
 namespace ASP_NET_Tp.Controllers
 {
     public class MovieController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly ReviewService _reviewService;
 
-        public MovieController(ApplicationDbContext context)
-        {
-            _context = context;
-        }
+public MovieController(ApplicationDbContext context, ReviewService reviewService)
+{
+    _context = context;
+    _reviewService = reviewService;
+}
 
         // GET: Movie
         // GET: Movie?sortOrder=name_desc&page=1&pageSize=5
@@ -57,17 +60,39 @@ public async Task<IActionResult> Index(string? sortOrder, int page = 1, int page
 }
 
         // GET: Movie/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null) return NotFound();
+        // GET: Movie/Details/5
+public async Task<IActionResult> Details(int? id)
+{
+    if (id == null) return NotFound();
 
-            var movie = await _context.Movies
-                .Include(m => m.Genre)
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (movie == null) return NotFound();
+    var movie = await _context.Movies
+        .Include(m => m.Genre)
+        .FirstOrDefaultAsync(m => m.Id == id);
+    if (movie == null) return NotFound();
 
-            return View(movie);
-        }
+    ViewBag.Reviews = await _reviewService.GetByMovieIdAsync(movie.Id);
+    return View(movie);
+}
+// POST: Movie/AddReview
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> AddReview(int movieId, string author, int rating, string comment, string? tags)
+{
+    var review = new MovieReview
+    {
+        MovieId = movieId,
+        Author = string.IsNullOrWhiteSpace(author) ? "Anonyme" : author.Trim(),
+        Rating = Math.Clamp(rating, 1, 5),
+        Comment = comment?.Trim() ?? string.Empty,
+        Tags = string.IsNullOrWhiteSpace(tags)
+            ? new List<string>()
+            : tags.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(),
+        CreatedAt = DateTime.UtcNow
+    };
+
+    await _reviewService.CreateAsync(review);
+    return RedirectToAction(nameof(Details), new { id = movieId });
+}
 
         // GET: Movie/Create
         public IActionResult Create()
