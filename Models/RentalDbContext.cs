@@ -1,3 +1,4 @@
+﻿using ASP_NET_Tp.Data.Seed;
 using Microsoft.EntityFrameworkCore;
 
 namespace ASP_NET_Tp.Models;
@@ -28,16 +29,6 @@ public class RentalDbContext : DbContext
             .HasForeignKey(r => r.CustomerId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // 3.3 Seed du contexte de location
-        modelBuilder.Entity<MembershipType>().HasData(
-            new MembershipType { Id = 1, Name = "Standard", DiscountPercent = 0 },
-            new MembershipType { Id = 2, Name = "Premium", DiscountPercent = 10 },
-            new MembershipType { Id = 3, Name = "Gold", DiscountPercent = 20 }
-        );
-
-        modelBuilder.Entity<Customer>().HasData(
-            new Customer { Id = 1, Name = "Amal Ben Salah", Email = "amal@example.com", MembershipTypeId = 2 },
-            new Customer { Id = 2, Name = "Youssef Trabelsi", Email = "youssef@example.com", MembershipTypeId = 1 }
-        );
+        modelBuilder.SeedRental();
     }
 }

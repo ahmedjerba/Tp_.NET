@@ -1,4 +1,4 @@
-namespace ASP_NET_Tp.Models;
+﻿namespace ASP_NET_Tp.Models;
 
 public class ErrorViewModel
 {

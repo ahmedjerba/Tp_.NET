@@ -1,4 +1,4 @@
-namespace ASP_NET_Tp.Models.VM
+﻿namespace ASP_NET_Tp.Models.VM
 {
     public class CustomerMovieVM
     {

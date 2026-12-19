@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ASP_NET_Tp.Models;
@@ -17,17 +17,13 @@ public class CustomerController : Controller
         _logger = logger;
     }
 
-    // GET: Customer
-    // On permet de tester les deux méthodes (Include ou Select) via le paramètre 'method'
     public async Task<IActionResult> Index(string method = "include")
     {
-        // Méthode 1 : Include de la relation complète
         var queryInclude = _db.Customers
             .AsNoTracking()
             .Include(c => c.MembershipType)
             .OrderBy(c => c.Name);
 
-        // Méthode 2 : Projection Select vers ViewModel (charge uniquement les colonnes utiles)
         var querySelect = _db.Customers
             .AsNoTracking()
             .OrderBy(c => c.Name)
@@ -40,18 +36,11 @@ public class CustomerController : Controller
                 DiscountPercent = c.MembershipType != null ? c.MembershipType.DiscountPercent : 0
             });
 
-        // Affichage du SQL généré dans la console et logs (ToQueryString)
         var sqlInclude = queryInclude.ToQueryString();
         var sqlSelect = querySelect.ToQueryString();
 
-        Console.WriteLine("================ [SQL GENERÉ - METHODE 1 : INCLUDE] ================");
-        Console.WriteLine(sqlInclude);
-        Console.WriteLine("================ [SQL GENERÉ - METHODE 2 : SELECT VIEWMODEL] ========");
-        Console.WriteLine(sqlSelect);
-        Console.WriteLine("====================================================================");
-
-        _logger.LogInformation("SQL (Include):\n{SqlInclude}", sqlInclude);
-        _logger.LogInformation("SQL (Select ViewModel):\n{SqlSelect}", sqlSelect);
+        _logger.LogDebug("SQL gÃ©nÃ©rÃ© (Include) :\n{SqlInclude}", sqlInclude);
+        _logger.LogDebug("SQL gÃ©nÃ©rÃ© (Select ViewModel) :\n{SqlSelect}", sqlSelect);
 
         ViewBag.SqlInclude = sqlInclude;
         ViewBag.SqlSelect = sqlSelect;
@@ -77,21 +66,18 @@ public class CustomerController : Controller
         }
     }
 
-    // GET: Customer/Create
     public IActionResult Create()
     {
         LoadMemberships();
         return View();
     }
 
-    // POST: Customer/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Customer c)
     {
         if (!ModelState.IsValid)
         {
-            // ModelState collecte les erreurs de liaison et de validation
             ViewBag.Errors = ModelState.Values
                 .SelectMany(v => v.Errors)
                 .Select(e => e.ErrorMessage)

@@ -1,10 +1,10 @@
-@model ASP_NET_Tp.Models.VM.MovieDetailsViewModel
+﻿@model ASP_NET_Tp.Models.VM.MovieDetailsViewModel
 
 @{
-    ViewData["Title"] = "Détails du film - " + Model.Movie.Name;
+    ViewData["Title"] = "DÃ©tails du film - " + Model.Movie.Name;
 }
 
-<h1>Détails du film</h1>
+<h1>DÃ©tails du film</h1>
 
 @if (!string.IsNullOrEmpty(Model.StatusMessage))
 {
@@ -24,18 +24,18 @@
 
             <dt class="col-sm-3">Genre :</dt>
             <dd class="col-sm-9">
-                <span class="badge bg-secondary fs-6">@(Model.Movie.Genre?.Name ?? "Non défini")</span>
+                <span class="badge bg-secondary fs-6">@(Model.Movie.Genre?.Name ?? "Non dÃ©fini")</span>
             </dd>
 
-            <dt class="col-sm-3">Disponibilité :</dt>
+            <dt class="col-sm-3">DisponibilitÃ© :</dt>
             <dd class="col-sm-9">
                 @if (Model.Movie.IsAvailable)
                 {
-                    <span class="badge bg-success fs-6">Disponible à la location</span>
+                    <span class="badge bg-success fs-6">Disponible Ã  la location</span>
                 }
                 else
                 {
-                    <span class="badge bg-danger fs-6">Actuellement indisponible (Loué)</span>
+                    <span class="badge bg-danger fs-6">Actuellement indisponible (LouÃ©)</span>
                 }
             </dd>
 
@@ -43,7 +43,7 @@
             <dd class="col-sm-9">
                 @if (Model.Reviews.Any())
                 {
-                    <span class="text-warning fs-5">★</span>
+                    <span class="text-warning fs-5">â˜…</span>
                     <strong>@Model.AverageRating / 5</strong>
                     <small class="text-muted">(@Model.Reviews.Count avis)</small>
                 }
@@ -56,12 +56,12 @@
 
         <div class="mt-3">
             <a asp-action="Edit" asp-route-id="@Model.Movie.Id" class="btn btn-warning">Modifier</a>
-            <a asp-action="Index" class="btn btn-secondary">Retour à la liste des films</a>
+            <a asp-action="Index" class="btn btn-secondary">Retour Ã  la liste des films</a>
         </div>
     </div>
 </div>
 
-@* Section 4.1 : Location d'un film (Opération sur deux bases de données) *@
+
 <div class="card mb-4 border-primary">
     <div class="card-header bg-primary text-white">
         <h5 class="mb-0">Location du film (Multi-bases : Catalogue & Location)</h5>
@@ -79,7 +79,7 @@
                 </div>
                 <div class="col-auto">
                     <select name="customerId" class="form-select" required>
-                        <option value="">-- Sélectionner un client --</option>
+                        <option value="">-- SÃ©lectionner un client --</option>
                         @foreach (var c in Model.Customers)
                         {
                             <option value="@c.Value">@c.Text</option>
@@ -96,13 +96,13 @@
         else
         {
             <div class="alert alert-warning mb-0">
-                <strong>Information :</strong> Ce film ne peut pas être loué car il est déjà en cours de location.
+                <strong>Information :</strong> Ce film ne peut pas Ãªtre louÃ© car il est dÃ©jÃ  en cours de location.
             </div>
         }
     </div>
 </div>
 
-@* Section 5 : MongoDB - Avis des clients *@
+
 <div class="card shadow-sm">
     <div class="card-header bg-light d-flex justify-content-between align-items-center">
         <h4 class="mb-0">Avis des spectateurs (@Model.Reviews.Count)</h4>
@@ -123,23 +123,23 @@
                     <input type="text" name="author" class="form-control" placeholder="Ex: Alice" required />
                 </div>
                 <div class="col-md-3 mb-2">
-                    <label class="form-label">Note (1 à 5)</label>
+                    <label class="form-label">Note (1 Ã  5)</label>
                     <select name="rating" class="form-select">
-                        <option value="5">5 - Excellent ★★★★★</option>
-                        <option value="4">4 - Très bon ★★★★☆</option>
-                        <option value="3">3 - Moyen ★★★☆☆</option>
-                        <option value="2">2 - Décevant ★★☆☆☆</option>
-                        <option value="1">1 - Mauvais ★☆☆☆☆</option>
+                        <option value="5">5 - Excellent â˜…â˜…â˜…â˜…â˜…</option>
+                        <option value="4">4 - TrÃ¨s bon â˜…â˜…â˜…â˜…â˜†</option>
+                        <option value="3">3 - Moyen â˜…â˜…â˜…â˜†â˜†</option>
+                        <option value="2">2 - DÃ©cevant â˜…â˜…â˜†â˜†â˜†</option>
+                        <option value="1">1 - Mauvais â˜…â˜†â˜†â˜†â˜†</option>
                     </select>
                 </div>
                 <div class="col-md-3 mb-2">
                     <label class="form-label">Langue</label>
-                    <input type="text" name="language" class="form-control" placeholder="Ex: Français" />
+                    <input type="text" name="language" class="form-control" placeholder="Ex: FranÃ§ais" />
                 </div>
             </div>
 
             <div class="mb-2">
-                <label class="form-label">Étiquettes / Tags (séparés par des virgules)</label>
+                <label class="form-label">Ã‰tiquettes / Tags (sÃ©parÃ©s par des virgules)</label>
                 <input type="text" name="tags" class="form-control" placeholder="Ex: chef-d'oeuvre, science-fiction, imax" />
             </div>
 
@@ -174,7 +174,7 @@
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <h6 class="card-subtitle font-weight-bold">
                                 @review.Author
-                                <span class="badge bg-warning text-dark ms-2">@review.Rating / 5 ★</span>
+                                <span class="badge bg-warning text-dark ms-2">@review.Rating / 5 â˜…</span>
                             </h6>
                             <small class="text-muted">@review.CreatedAt.ToLocalTime().ToString("g")</small>
                         </div>

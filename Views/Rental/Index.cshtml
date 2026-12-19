@@ -1,0 +1,86 @@
+﻿@model IEnumerable<ASP_NET_Tp.Models.VM.RentalHistoryViewModel>
+
+@{
+    ViewData["Title"] = "Historique des locations";
+    var statusMessage = ViewBag.StatusMessage as string;
+    var isError = (bool)(ViewBag.IsError ?? false);
+}
+
+<h1>Historique des locations</h1>
+
+@if (!string.IsNullOrEmpty(statusMessage))
+{
+    <div class="alert @(isError ? "alert-danger" : "alert-success") alert-dismissible fade show" role="alert">
+        @statusMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<table class="table table-striped table-hover mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Film</th>
+            <th>Client</th>
+            <th>Abonnement (Remise)</th>
+            <th>Date de location</th>
+            <th>Statut</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (!Model.Any())
+    {
+        <tr>
+            <td colspan="6" class="text-center text-muted">Aucune location enregistrÃ©e pour le moment.</td>
+        </tr>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <a asp-controller="Movie" asp-action="Details" asp-route-id="@item.MovieId">
+                        <strong>@item.MovieName</strong>
+                    </a>
+                </td>
+                <td>@item.CustomerName</td>
+                <td>
+                    <span class="badge bg-primary">@item.MembershipName</span>
+                    @if (item.DiscountPercent > 0)
+                    {
+                        <span class="badge bg-success">-@item.DiscountPercent %</span>
+                    }
+                </td>
+                <td>@item.RentedAt.ToLocalTime().ToString("g")</td>
+                <td>
+                    @if (item.MovieIsAvailable)
+                    {
+                        <span class="badge bg-secondary">RetournÃ© / Disponible</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">En cours de location</span>
+                    }
+                </td>
+                <td>
+                    @if (!item.MovieIsAvailable)
+                    {
+                        <form asp-action="Return" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="rentalId" value="@item.RentalId" />
+                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                Rendre le film
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-muted small">â€”</span>
+                    }
+                </td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>

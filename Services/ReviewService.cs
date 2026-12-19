@@ -1,4 +1,4 @@
-using ASP_NET_Tp.Models;
+﻿using ASP_NET_Tp.Models;
 using MongoDB.Driver;
 
 namespace ASP_NET_Tp.Services;
@@ -21,7 +21,7 @@ public class ReviewService
                 ?? "Reviews";
 
             var settings = MongoClientSettings.FromConnectionString(connectionString);
-            settings.ServerSelectionTimeout = TimeSpan.FromSeconds(2); // Timeout rapide pour ne pas bloquer si local MongoDB éteint
+            settings.ServerSelectionTimeout = TimeSpan.FromSeconds(2);
             var client = new MongoClient(settings);
             var database = client.GetDatabase(databaseName);
             _reviews = database.GetCollection<MovieReview>(collectionName);
@@ -32,9 +32,6 @@ public class ReviewService
         }
         }
 
-    /// <summary>
-    /// Récupère tous les avis d'un film spécifique
-    /// </summary>
     public async Task<List<MovieReview>> GetByMovieIdAsync(int movieId)
     {
         if (_reviews == null) return new List<MovieReview>();
@@ -46,23 +43,17 @@ public class ReviewService
         }
         catch (Exception ex)
         {
-            _logger.LogWarning(ex, "MongoDB indisponible lors de la récupération des avis.");
+            _logger.LogWarning(ex, "MongoDB indisponible lors de la rÃ©cupÃ©ration des avis.");
             return new List<MovieReview>();
         }
     }
 
-    /// <summary>
-    /// Calcule la moyenne des avis (ratings)
-    /// </summary>
     public async Task<double> GetAverageRatingAsync(int movieId)
     {
         var reviews = await GetByMovieIdAsync(movieId);
         return reviews.Any() ? Math.Round(reviews.Average(r => r.Rating), 1) : 0.0;
     }
 
-    /// <summary>
-    /// Insère un nouvel avis client
-    /// </summary>
     public async Task<bool> CreateAsync(MovieReview review)
     {
         if (_reviews == null) return false;

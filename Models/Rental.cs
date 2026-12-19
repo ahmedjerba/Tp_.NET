@@ -1,10 +1,10 @@
-namespace ASP_NET_Tp.Models;
+﻿namespace ASP_NET_Tp.Models;
 
 public class Rental
 {
     public int Id { get; set; }
 
-    public int MovieId { get; set; } // référence LOGIQUE vers Movie (autre base) : pas de navigation
+    public int MovieId { get; set; }
 
     public int CustomerId { get; set; }
 
