@@ -4,21 +4,45 @@
     ViewData["Title"] = "Modifier le film";
 }
 
-<h1>Modifier</h1>
+<h1>Modifier le film</h1>
+<hr />
 
-<form asp-action="Edit">
-    <input type="hidden" asp-for="Id" />
-    <div class="form-group mb-3">
-        <label asp-for="Name" class="control-label">Nom</label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="IsAvailable" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label font-weight-bold">Nom</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="GenreId" class="control-label font-weight-bold">Genre</label>
+                <select asp-for="GenreId" class="form-control" asp-items="ViewBag.GenreId"></select>
+                <span asp-validation-for="GenreId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label font-weight-bold">Disponibilité</label>
+                <div>
+                    <span class="badge @(Model.IsAvailable ? "bg-success" : "bg-danger")">
+                        @(Model.IsAvailable ? "Disponible" : "Loué")
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Enregistrer" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+            </div>
+        </form>
     </div>
-    <div class="form-group mb-3">
-        <label asp-for="GenreId" class="control-label">Genre</label>
-        <select asp-for="GenreId" class="form-control" asp-items="ViewBag.GenreId"></select>
-    </div>
-    <div class="form-group">
-        <input type="submit" value="Enregistrer" class="btn btn-primary" />
-        <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
-    </div>
-</form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

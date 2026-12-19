@@ -1,16 +1,28 @@
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
-using ASP_NET_Tp.Models; 
+using ASP_NET_Tp.Models;
+using ASP_NET_Tp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Configuration DataProtection pour stockage local des clés
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "temp-keys")));
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Contexte Catalogue (SQL Server / SQLite)
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// Contexte Location (SQL Server / SQLite)
 builder.Services.AddDbContext<RentalDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection2")));
-builder.Services.AddSingleton<ASP_NET_Tp.Services.ReviewService>();
+
+// Services applicatifs
+builder.Services.AddScoped<RentalService>();
+builder.Services.AddSingleton<ReviewService>();
 
 var app = builder.Build();
 
@@ -18,7 +30,6 @@ var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -31,9 +42,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Movie}/{action=Index}/{id?}")
     .WithStaticAssets();
-    
-
 
 app.Run();

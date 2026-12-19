@@ -1,38 +1,54 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
-using ASP_NET_Tp.Models; 
 
-namespace ASP_NET_Tp.Models
+namespace ASP_NET_Tp.Models;
+
+public class ApplicationDbContext : DbContext
 {
-    public class ApplicationDbContext : DbContext
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        : base(options) { }
+
+    public DbSet<Movie> Movies => Set<Movie>();
+    public DbSet<Genre> Genres => Set<Genre>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-            : base(options) { }
+        base.OnModelCreating(modelBuilder);
 
-        // Déclaration des tables qui seront générées dans la base de données
-        public DbSet<Movie> Movies => Set<Movie>();
-        public DbSet<Genre> Genres => Set<Genre>();
+        modelBuilder.Entity<Movie>()
+            .HasOne(m => m.Genre)
+            .WithMany(g => g.Movies)
+            .HasForeignKey(m => m.GenreId)
+            .OnDelete(DeleteBehavior.Restrict);
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        // 3.2 OnModelCreating du catalogue
+        var path = Path.Combine(AppContext.BaseDirectory, "Data", "Seed", "genres.json");
+        var genres = new List<Genre>();
+        if (File.Exists(path))
         {
-            base.OnModelCreating(modelBuilder);
-
-            modelBuilder.Entity<Genre>().HasData(
-                new Genre { Id = 1, Name = "Action" },
-                new Genre { Id = 2, Name = "Drame" },
-                new Genre { Id = 3, Name = "Comédie" }
-            );
-            modelBuilder.Entity<Movie>().HasData(
-                new Movie { Id = 1, Name = "Top Gun", GenreId = 1 },
-                new Movie { Id = 2, Name = "Le parrain", GenreId = 2 },
-                new Movie { Id = 3, Name = "Very Bad Trip", GenreId = 3 },
-                new Movie{Id=4, Name="Fast & Furious 3", GenreId=1},
-                new Movie{Id=5, Name="Fast & Furious 4", GenreId=1},
-                new Movie{Id=6, Name="Fast & Furious 5", GenreId=1},
-                new Movie{Id=7, Name="Fast & Furious 6", GenreId=1},
-                new Movie{Id=8, Name="Fast & Furious 7", GenreId=1},
-                new Movie{Id=9, Name="Fast & Furious 8", GenreId=1},
-                new Movie{Id=10, Name="Fast & Furious 9", GenreId=1}
-            );
+            genres = JsonSerializer.Deserialize<List<Genre>>(
+                File.ReadAllText(path),
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                ?? new List<Genre>();
         }
+        else
+        {
+            genres = new List<Genre>
+            {
+                new Genre { Id = Guid.Parse("84ca0bcd-082c-49cb-aa77-ea2f1f5f8285"), Name = "Action" },
+                new Genre { Id = Guid.Parse("79e6f638-d7e7-4f63-8365-f172cb925381"), Name = "Drame" },
+                new Genre { Id = Guid.Parse("3f2b8c4e-5a1d-4e7b-9c60-1d2e3f4a5b6c"), Name = "Science-fiction" }
+            };
+        }
+        modelBuilder.Entity<Genre>().HasData(genres);
+
+        var action = Guid.Parse("84ca0bcd-082c-49cb-aa77-ea2f1f5f8285");
+        var scienceFiction = Guid.Parse("3f2b8c4e-5a1d-4e7b-9c60-1d2e3f4a5b6c");
+
+        modelBuilder.Entity<Movie>().HasData(
+            new Movie { Id = 1, Name = "Inception", GenreId = scienceFiction, IsAvailable = true },
+            new Movie { Id = 2, Name = "Gladiator", GenreId = action, IsAvailable = true },
+            new Movie { Id = 3, Name = "Interstellar", GenreId = scienceFiction, IsAvailable = true }
+        );
     }
 }

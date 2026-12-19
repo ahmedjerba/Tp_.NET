@@ -2,28 +2,32 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ASP_NET_Tp.Models;
 
-namespace ASP_NET_Tp.Controllers
+namespace ASP_NET_Tp.Controllers;
+
+public class GenreController : Controller
 {
-    public class GenreController : Controller
+    private readonly ApplicationDbContext _db;
+
+    public GenreController(ApplicationDbContext db) => _db = db;
+
+    public async Task<IActionResult> Index() =>
+        View(await _db.Genres.AsNoTracking().ToListAsync());
+
+    public IActionResult Create() => View();
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create([Bind("Name")] Genre genre)
     {
-        private readonly ApplicationDbContext _db;
+        if (!ModelState.IsValid) return View(genre);
 
-        public GenreController(ApplicationDbContext db) => _db = db;
-
-        public async Task<IActionResult> Index() =>
-            View(await _db.Genres.AsNoTracking().ToListAsync());
-
-        public IActionResult Create() => View();
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Name")] Genre genre)
+        if (genre.Id == Guid.Empty)
         {
-            if (!ModelState.IsValid) return View(genre);
-            
-            _db.Genres.Add(genre);
-            await _db.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            genre.Id = Guid.NewGuid();
         }
+
+        _db.Genres.Add(genre);
+        await _db.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
     }
 }
