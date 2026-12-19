@@ -1,18 +1,18 @@
-﻿using ASP_NET_Tp.Data;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using ASP_NET_Tp.Data;
 using ASP_NET_Tp.Models;
+using ASP_NET_Tp.Repositories;
 
 namespace ASP_NET_Tp.Controllers;
 
 public class GenreController : Controller
 {
-    private readonly CatalogDbContext _db;
+    private readonly IGenericRepository<Genre, CatalogDbContext> _genreRepo;
 
-    public GenreController(CatalogDbContext db) => _db = db;
+    public GenreController(IGenericRepository<Genre, CatalogDbContext> genreRepo) => _genreRepo = genreRepo;
 
     public async Task<IActionResult> Index() =>
-        View(await _db.Genres.AsNoTracking().ToListAsync());
+        View(await _genreRepo.GetAllAsync());
 
     public IActionResult Create() => View();
 
@@ -27,9 +27,8 @@ public class GenreController : Controller
             genre.Id = Guid.NewGuid();
         }
 
-        _db.Genres.Add(genre);
-        await _db.SaveChangesAsync();
+        await _genreRepo.AddAsync(genre);
+        await _genreRepo.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 }
-

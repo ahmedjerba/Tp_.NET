@@ -1,4 +1,5 @@
-﻿using ASP_NET_Tp.Data;
+using ASP_NET_Tp.Data;
+using ASP_NET_Tp.Repositories;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using ASP_NET_Tp.Models;
@@ -17,6 +18,8 @@ builder.Services.AddDbContext<CatalogDbContext>(options =>
 builder.Services.AddDbContext<RentalDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection2")));
 
+builder.Services.AddScoped(typeof(IGenericRepository<,>), typeof(GenericRepository<,>));
+builder.Services.AddScoped<IMovieRepository, MovieRepository>();
 builder.Services.AddScoped<RentalService>();
 builder.Services.AddSingleton<ReviewService>();
 
