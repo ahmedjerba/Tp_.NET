@@ -20,6 +20,7 @@ builder.Services.AddDbContext<RentalDbContext>(options =>
 
 builder.Services.AddScoped(typeof(IGenericRepository<,>), typeof(GenericRepository<,>));
 builder.Services.AddScoped<IMovieRepository, MovieRepository>();
+builder.Services.AddScoped<IRentalService, RentalService>();
 builder.Services.AddScoped<RentalService>();
 builder.Services.AddScoped<IMovieService, MovieService>();
 builder.Services.AddSingleton<ReviewService>();

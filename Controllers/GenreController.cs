@@ -1,18 +1,17 @@
 using Microsoft.AspNetCore.Mvc;
-using ASP_NET_Tp.Data;
 using ASP_NET_Tp.Models;
-using ASP_NET_Tp.Repositories;
+using ASP_NET_Tp.Services;
 
 namespace ASP_NET_Tp.Controllers;
 
 public class GenreController : Controller
 {
-    private readonly IGenericRepository<Genre, CatalogDbContext> _genreRepo;
+    private readonly IMovieService _movieService;
 
-    public GenreController(IGenericRepository<Genre, CatalogDbContext> genreRepo) => _genreRepo = genreRepo;
+    public GenreController(IMovieService movieService) => _movieService = movieService;
 
     public async Task<IActionResult> Index() =>
-        View(await _genreRepo.GetAllAsync());
+        View(await _movieService.GetAllGenresAsync());
 
     public IActionResult Create() => View();
 
@@ -22,13 +21,7 @@ public class GenreController : Controller
     {
         if (!ModelState.IsValid) return View(genre);
 
-        if (genre.Id == Guid.Empty)
-        {
-            genre.Id = Guid.NewGuid();
-        }
-
-        await _genreRepo.AddAsync(genre);
-        await _genreRepo.SaveChangesAsync();
+        await _movieService.CreateGenreAsync(genre);
         return RedirectToAction(nameof(Index));
     }
 }

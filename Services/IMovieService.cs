@@ -13,4 +13,14 @@ public interface IMovieService
     Task<List<GenreMovieCountVm>> GetMovieCountByGenreAsync();
     Task<List<Movie>> SearchAsync(string? keyword, Guid? genreId, bool onlyAvailable);
     Task<bool> CanDeleteGenreAsync(Guid genreId);
+
+    Task<(List<Movie> Movies, int TotalItems, int TotalPages, int CurrentPage)> GetPagedIndexAsync(string? sortOrder, string? searchString, int page, int pageSize);
+    Task<Movie?> GetDetailsByIdAsync(int id);
+    Task<Movie?> GetByIdAsync(int id);
+    Task CreateAsync(Movie movie);
+    Task UpdateAsync(Movie movie);
+    Task DeleteAsync(int id);
+    Task<bool> ExistsAsync(int id);
+    Task<List<Genre>> GetAllGenresAsync();
+    Task CreateGenreAsync(Genre genre);
 }
