@@ -55,7 +55,10 @@
         </dl>
 
         <div class="mt-3">
-            <a asp-action="Edit" asp-route-id="@Model.Movie.Id" class="btn btn-warning">Modifier</a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Movie.Id" class="btn btn-warning">Modifier</a>
+            }
             <a asp-action="Index" class="btn btn-secondary">Retour à la liste des films</a>
         </div>
     </div>
@@ -69,29 +72,19 @@
     <div class="card-body">
         @if (Model.Movie.IsAvailable)
         {
-            <p>Ce film est disponible. Choisissez un client pour enregistrer la location :</p>
-            <form asp-action="Rent" method="post" class="row g-3 align-items-center">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="movieId" value="@Model.Movie.Id" />
-
-                <div class="col-auto">
-                    <label class="col-form-label font-weight-bold">Client :</label>
-                </div>
-                <div class="col-auto">
-                    <select name="customerId" class="form-select" required>
-                        <option value="">-- Sélectionner un client --</option>
-                        @foreach (var c in Model.Customers)
-                        {
-                            <option value="@c.Value">@c.Text</option>
-                        }
-                    </select>
-                </div>
-                <div class="col-auto">
-                    <button type="submit" class="btn btn-success">
-                        Louer le film
-                    </button>
-                </div>
-            </form>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-controller="Rental" asp-action="Louer" asp-route-movieId="@Model.Movie.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-success">Louer ce film</button>
+                </form>
+            }
+            else
+            {
+                <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary">
+                    Connectez-vous pour louer ce film
+                </a>
+            }
         }
         else
         {
