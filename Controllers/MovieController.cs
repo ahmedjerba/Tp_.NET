@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using ASP_NET_Tp.Data;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ASP_NET_Tp.Models;
@@ -9,13 +10,13 @@ namespace ASP_NET_Tp.Controllers;
 
 public class MovieController : Controller
 {
-    private readonly ApplicationDbContext _context;
+    private readonly CatalogDbContext _context;
     private readonly RentalDbContext _rentalDb;
     private readonly RentalService _rentalService;
     private readonly ReviewService _reviewService;
 
     public MovieController(
-        ApplicationDbContext context,
+        CatalogDbContext context,
         RentalDbContext rentalDb,
         RentalService rentalService,
         ReviewService reviewService)
@@ -249,3 +250,4 @@ public class MovieController : Controller
 
     #endregion
 }
+

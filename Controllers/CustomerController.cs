@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using ASP_NET_Tp.Data;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ASP_NET_Tp.Models;
@@ -104,3 +105,4 @@ public class CustomerController : Controller
             .ToList();
     }
 }
+

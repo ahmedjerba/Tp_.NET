@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using ASP_NET_Tp.Data;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ASP_NET_Tp.Models;
 
@@ -6,9 +7,9 @@ namespace ASP_NET_Tp.Controllers;
 
 public class GenreController : Controller
 {
-    private readonly ApplicationDbContext _db;
+    private readonly CatalogDbContext _db;
 
-    public GenreController(ApplicationDbContext db) => _db = db;
+    public GenreController(CatalogDbContext db) => _db = db;
 
     public async Task<IActionResult> Index() =>
         View(await _db.Genres.AsNoTracking().ToListAsync());
@@ -31,3 +32,4 @@ public class GenreController : Controller
         return RedirectToAction(nameof(Index));
     }
 }
+

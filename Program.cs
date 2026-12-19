@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.DataProtection;
+﻿using ASP_NET_Tp.Data;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using ASP_NET_Tp.Models;
 using ASP_NET_Tp.Services;
@@ -10,7 +11,7 @@ builder.Services.AddDataProtection()
 
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
+builder.Services.AddDbContext<CatalogDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddDbContext<RentalDbContext>(options =>
@@ -40,3 +41,4 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 app.Run();
+

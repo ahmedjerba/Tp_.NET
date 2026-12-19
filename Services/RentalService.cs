@@ -1,4 +1,5 @@
-﻿using ASP_NET_Tp.Models;
+﻿using ASP_NET_Tp.Data;
+using ASP_NET_Tp.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace ASP_NET_Tp.Services;
@@ -12,11 +13,11 @@ public class RentalResult
 
 public class RentalService
 {
-    private readonly ApplicationDbContext _catalogDb;
+    private readonly CatalogDbContext _catalogDb;
     private readonly RentalDbContext _rentalDb;
     private readonly ILogger<RentalService> _logger;
 
-    public RentalService(ApplicationDbContext catalogDb, RentalDbContext rentalDb, ILogger<RentalService> logger)
+    public RentalService(CatalogDbContext catalogDb, RentalDbContext rentalDb, ILogger<RentalService> logger)
     {
         _catalogDb = catalogDb;
         _rentalDb = rentalDb;
@@ -146,3 +147,4 @@ public class RentalService
         }
     }
 }
+

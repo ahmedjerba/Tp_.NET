@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using ASP_NET_Tp.Data;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ASP_NET_Tp.Models;
 using ASP_NET_Tp.Models.VM;
@@ -9,12 +10,12 @@ namespace ASP_NET_Tp.Controllers;
 public class RentalController : Controller
 {
     private readonly RentalDbContext _rentalDb;
-    private readonly ApplicationDbContext _catalogDb;
+    private readonly CatalogDbContext _catalogDb;
     private readonly RentalService _rentalService;
 
     public RentalController(
         RentalDbContext rentalDb,
-        ApplicationDbContext catalogDb,
+        CatalogDbContext catalogDb,
         RentalService rentalService)
     {
         _rentalDb = rentalDb;
@@ -71,3 +72,4 @@ public class RentalController : Controller
         return RedirectToAction(nameof(Index));
     }
 }
+

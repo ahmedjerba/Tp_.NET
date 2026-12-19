@@ -1,11 +1,12 @@
-﻿using ASP_NET_Tp.Data.Seed;
+using ASP_NET_Tp.Data.Seed;
+using ASP_NET_Tp.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace ASP_NET_Tp.Models;
+namespace ASP_NET_Tp.Data;
 
-public class ApplicationDbContext : DbContext
+public class CatalogDbContext : DbContext
 {
-    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+    public CatalogDbContext(DbContextOptions<CatalogDbContext> options)
         : base(options) { }
 
     public DbSet<Movie> Movies => Set<Movie>();

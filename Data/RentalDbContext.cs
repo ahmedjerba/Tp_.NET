@@ -1,7 +1,8 @@
-﻿using ASP_NET_Tp.Data.Seed;
+using ASP_NET_Tp.Data.Seed;
+using ASP_NET_Tp.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace ASP_NET_Tp.Models;
+namespace ASP_NET_Tp.Data;
 
 public class RentalDbContext : DbContext
 {
