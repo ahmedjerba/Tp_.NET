@@ -1,0 +1,48 @@
+@model IEnumerable<ASP_NET_Tp.ViewModels.CustomerRentalHistoryVm>
+
+@{
+    ViewData["Title"] = "Mes locations";
+    var statusMessage = ViewBag.StatusMessage as string;
+    var isError = (bool)(ViewBag.IsError ?? false);
+}
+
+<h1>Mes locations</h1>
+
+@if (!string.IsNullOrEmpty(statusMessage))
+{
+    <div class="alert @(isError ? "alert-danger" : "alert-success") alert-dismissible fade show" role="alert">
+        @statusMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<table class="table table-striped table-hover mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Film</th>
+            <th>Date de location</th>
+            <th>Détails</th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (!Model.Any())
+    {
+        <tr>
+            <td colspan="3" class="text-center text-muted">Vous n'avez aucune location pour le moment.</td>
+        </tr>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong>@item.MovieTitle</strong></td>
+                <td>@item.RentedAt.ToLocalTime().ToString("g")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.RentalId" class="btn btn-sm btn-outline-primary">Détails</a>
+                </td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>

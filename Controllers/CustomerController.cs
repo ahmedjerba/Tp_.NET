@@ -1,4 +1,4 @@
-﻿using ASP_NET_Tp.Data;
+using ASP_NET_Tp.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -40,8 +40,8 @@ public class CustomerController : Controller
         var sqlInclude = queryInclude.ToQueryString();
         var sqlSelect = querySelect.ToQueryString();
 
-        _logger.LogDebug("SQL gÃ©nÃ©rÃ© (Include) :\n{SqlInclude}", sqlInclude);
-        _logger.LogDebug("SQL gÃ©nÃ©rÃ© (Select ViewModel) :\n{SqlSelect}", sqlSelect);
+        _logger.LogDebug("SQL généré (Include) :\n{SqlInclude}", sqlInclude);
+        _logger.LogDebug("SQL généré (Select ViewModel) :\n{SqlSelect}", sqlSelect);
 
         ViewBag.SqlInclude = sqlInclude;
         ViewBag.SqlSelect = sqlSelect;

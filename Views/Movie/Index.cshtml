@@ -1,4 +1,4 @@
-﻿@model IEnumerable<ASP_NET_Tp.Models.Movie>
+@model IEnumerable<ASP_NET_Tp.Models.Movie>
 
 @{
     ViewData["Title"] = "Catalogue des films";
@@ -14,7 +14,7 @@
 <h1>Catalogue des films</h1>
 
 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-    <a asp-action="Create" class="btn btn-primary">CrÃ©er un nouveau film</a>
+    <a asp-action="Create" class="btn btn-primary">Créer un nouveau film</a>
 
     <form asp-action="Index" method="get" class="d-flex gap-2">
         <input type="hidden" name="sortOrder" value="@currentSort" />
@@ -23,7 +23,7 @@
         <button type="submit" class="btn btn-outline-primary">Rechercher</button>
         @if (!string.IsNullOrEmpty(currentSearch))
         {
-            <a asp-action="Index" class="btn btn-outline-secondary">RÃ©initialiser</a>
+            <a asp-action="Index" class="btn btn-outline-secondary">Réinitialiser</a>
         }
     </form>
 </div>
@@ -37,7 +37,7 @@
                    asp-route-page="1"
                    asp-route-pageSize="@pageSize"
                    class="text-white text-decoration-none">
-                    Nom du film @(string.IsNullOrEmpty(currentSort) ? "â–²" : (currentSort == "name_desc" ? "â–¼" : ""))
+                    Nom du film @(string.IsNullOrEmpty(currentSort) ? "▲" : (currentSort == "name_desc" ? "▼" : ""))
                 </a>
             </th>
             <th>
@@ -46,10 +46,10 @@
                    asp-route-page="1"
                    asp-route-pageSize="@pageSize"
                    class="text-white text-decoration-none">
-                    Genre @(currentSort == "genre_asc" ? "â–²" : (currentSort == "genre_desc" ? "â–¼" : ""))
+                    Genre @(currentSort == "genre_asc" ? "▲" : (currentSort == "genre_desc" ? "▼" : ""))
                 </a>
             </th>
-            <th>DisponibilitÃ©</th>
+            <th>Disponibilité</th>
             <th>Actions</th>
         </tr>
     </thead>
@@ -75,11 +75,11 @@
                     }
                     else
                     {
-                        <span class="badge bg-danger">LouÃ©</span>
+                        <span class="badge bg-danger">Loué</span>
                     }
                 </td>
                 <td>
-                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">DÃ©tails & Avis</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">Détails & Avis</a>
                     <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Modifier</a>
                     <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Supprimer</a>
                 </td>
@@ -97,7 +97,7 @@
            asp-route-page="@(pageNumber - 1)"
            asp-route-pageSize="@pageSize"
            class="btn btn-outline-secondary @(pageNumber <= 1 ? "disabled" : "")">
-            PrÃ©cÃ©dent
+            Précédent
         </a>
         <a asp-action="Index"
            asp-route-sortOrder="@currentSort"

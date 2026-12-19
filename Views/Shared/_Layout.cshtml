@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Gestion CinÃ©ma & Location</title>
+    <title>@ViewData["Title"] - Gestion Cinéma & Location</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -13,7 +13,7 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Movie" asp-action="Index">ðŸŽ¬ CinÃ©ma & Location</a>
+                <a class="navbar-brand" asp-area="" asp-controller="Movie" asp-action="Index">🎬 Cinéma & Location</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -32,7 +32,7 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="Rental" asp-action="Index">Locations</a>
+                                <a class="nav-link" asp-area="" asp-controller="Rental" asp-action="MesLocations">Mes locations</a>
                             </li>
                         }
                         @if (User.IsInRole("Admin"))
@@ -55,7 +55,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container text-center">
-            &copy; 2026 - TP3 Frameworks de dÃ©veloppement (EF Core, Multi-DbContext, NoSQL MongoDB)
+            &copy; 2026 - TP3 Frameworks de développement (EF Core, Multi-DbContext, NoSQL MongoDB)
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

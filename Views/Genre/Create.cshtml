@@ -1,10 +1,10 @@
-﻿@model ASP_NET_Tp.Models.Genre
+@model ASP_NET_Tp.Models.Genre
 
 @{
-    ViewData["Title"] = "CrÃ©er un Genre";
+    ViewData["Title"] = "Créer un Genre";
 }
 
-<h1>CrÃ©er un nouveau genre</h1>
+<h1>Créer un nouveau genre</h1>
 
 <form asp-action="Create">
     <div class="form-group mb-3">
@@ -13,7 +13,7 @@
         <span asp-validation-for="Name" class="text-danger"></span>
     </div>
     <div class="form-group">
-        <input type="submit" value="CrÃ©er" class="btn btn-success" />
-        <a asp-action="Index" class="btn btn-secondary">Retour Ã  la liste</a>
+        <input type="submit" value="Créer" class="btn btn-success" />
+        <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
     </div>
 </form>

@@ -256,6 +256,36 @@ public class RentalService : IRentalService
         }).ToList();
     }
 
+    public async Task<(RentalHistoryViewModel? Rental, bool Forbidden)> GetRentalDetailsAsync(int rentalId, int? currentCustomerId, bool isAdmin)
+    {
+        var rental = await _rentalRepo.Query()
+            .AsNoTracking()
+            .Include(r => r.Customer)
+                .ThenInclude(c => c!.MembershipType)
+            .FirstOrDefaultAsync(r => r.Id == rentalId);
+
+        if (rental == null)
+            return (null, false);
+
+        if (!isAdmin && rental.CustomerId != currentCustomerId)
+            return (null, true);
+
+        var movie = await _movieRepo.GetByIdAsync(rental.MovieId);
+        var vm = new RentalHistoryViewModel
+        {
+            RentalId = rental.Id,
+            MovieId = rental.MovieId,
+            MovieName = movie?.Name ?? $"Film #{rental.MovieId}",
+            MovieIsAvailable = movie?.IsAvailable ?? true,
+            CustomerName = rental.Customer?.Name ?? "Client inconnu",
+            MembershipName = rental.Customer?.MembershipType?.Name ?? "Aucun",
+            DiscountPercent = rental.Customer?.MembershipType?.DiscountPercent ?? 0,
+            RentedAt = rental.RentedAt
+        };
+
+        return (vm, false);
+    }
+
     private async Task CompensateMovieAvailabilityAsync(Movie movie, bool isAvailable)
     {
         try

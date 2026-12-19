@@ -1,4 +1,4 @@
-﻿using ASP_NET_Tp.Models;
+using ASP_NET_Tp.Models;
 using MongoDB.Driver;
 
 namespace ASP_NET_Tp.Services;
@@ -43,7 +43,7 @@ public class ReviewService
         }
         catch (Exception ex)
         {
-            _logger.LogWarning(ex, "MongoDB indisponible lors de la rÃ©cupÃ©ration des avis.");
+            _logger.LogWarning(ex, "MongoDB indisponible lors de la récupération des avis.");
             return new List<MovieReview>();
         }
     }

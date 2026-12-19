@@ -16,4 +16,5 @@ public interface IRentalService
 
     Task<List<Customer>> GetAllCustomersAsync();
     Task<List<RentalHistoryViewModel>> GetAllRentalsHistoryAsync();
+    Task<(RentalHistoryViewModel? Rental, bool Forbidden)> GetRentalDetailsAsync(int rentalId, int? currentCustomerId, bool isAdmin);
 }
