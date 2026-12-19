@@ -1,0 +1,27 @@
+@model IEnumerable<ASP_NET_Tp.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Gestion des utilisateurs";
+}
+
+<h1>Liste des utilisateurs</h1>
+
+<table class="table table-striped table-hover mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Email</th>
+            <th>Ville</th>
+            <th>CustomerId</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model)
+    {
+        <tr>
+            <td>@user.Email</td>
+            <td>@user.City</td>
+            <td>@(user.CustomerId?.ToString() ?? "—")</td>
+        </tr>
+    }
+    </tbody>
+</table>

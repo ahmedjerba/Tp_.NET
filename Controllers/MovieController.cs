@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -30,6 +31,7 @@ public class MovieController : Controller
         return Json(movies.Select(m => m.Name));
     }
 
+    [AllowAnonymous]
     public async Task<IActionResult> Index(string? sortOrder, string? searchString, int page = 1, int pageSize = 5)
     {
         var (movies, totalItems, totalPages, currentPage) =
@@ -47,6 +49,7 @@ public class MovieController : Controller
         return View(movies);
     }
 
+    [AllowAnonymous]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null) return NotFound();
@@ -72,6 +75,7 @@ public class MovieController : Controller
         return View(viewModel);
     }
 
+    [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Rent(int movieId, int customerId)
@@ -112,12 +116,14 @@ public class MovieController : Controller
         return RedirectToAction(nameof(Details), new { id = movieId });
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create()
     {
         ViewData["GenreId"] = new SelectList(await _movieService.GetAllGenresAsync(), "Id", "Name");
         return View();
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("Name,GenreId")] Movie movie)
@@ -132,6 +138,7 @@ public class MovieController : Controller
         return View(movie);
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null) return NotFound();
@@ -143,6 +150,7 @@ public class MovieController : Controller
         return View(movie);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, [Bind("Id,Name,GenreId,IsAvailable")] Movie movie)
@@ -167,6 +175,7 @@ public class MovieController : Controller
         return View(movie);
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null) return NotFound();
@@ -177,6 +186,7 @@ public class MovieController : Controller
         return View(movie);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)

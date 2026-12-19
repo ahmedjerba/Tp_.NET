@@ -1,4 +1,5 @@
 using ASP_NET_Tp.Data;
+using ASP_NET_Tp.Data.Seed;
 using ASP_NET_Tp.Repositories;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
@@ -64,6 +65,8 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Movie}/{action=Index}/{id?}")
     .WithStaticAssets();
+
+await IdentitySeeder.SeedAsync(app.Services, app.Configuration);
 
 app.Run();
 

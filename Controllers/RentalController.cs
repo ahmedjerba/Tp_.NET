@@ -1,8 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ASP_NET_Tp.Services;
 
 namespace ASP_NET_Tp.Controllers;
 
+[Authorize]
 public class RentalController : Controller
 {
     private readonly IRentalService _rentalService;

@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using ASP_NET_Tp.Data;
 using ASP_NET_Tp.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -10,13 +11,16 @@ public class RegisterModel : PageModel
 {
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly RentalDbContext _rentalDb;
 
     public RegisterModel(
         UserManager<ApplicationUser> userManager,
-        SignInManager<ApplicationUser> signInManager)
+        SignInManager<ApplicationUser> signInManager,
+        RentalDbContext rentalDb)
     {
         _userManager = userManager;
         _signInManager = signInManager;
+        _rentalDb = rentalDb;
     }
 
     [BindProperty]
@@ -68,6 +72,28 @@ public class RegisterModel : PageModel
             var result = await _userManager.CreateAsync(user, Input.Password);
             if (result.Succeeded)
             {
+                await _userManager.AddToRoleAsync(user, "Customer");
+                try
+                {
+                    var customer = new Customer
+                    {
+                        Name = Input.Email,
+                        Email = Input.Email,
+                        MembershipTypeId = 1
+                    };
+                    _rentalDb.Customers.Add(customer);
+                    await _rentalDb.SaveChangesAsync();
+
+                    user.CustomerId = customer.Id;
+                    await _userManager.UpdateAsync(user);
+                }
+                catch
+                {
+                    await _userManager.DeleteAsync(user);
+                    ModelState.AddModelError(string.Empty, "Erreur lors de la création du profil client. Inscription annulée.");
+                    return Page();
+                }
+
                 await _signInManager.SignInAsync(user, isPersistent: false);
                 return LocalRedirect(returnUrl);
             }
